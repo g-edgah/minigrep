@@ -16,7 +16,7 @@ fn main() {
     println!("in file path {}\n\n", config.file_path);
 
     if let Err(e) = run(config) {
-        println!("application error: {e}");
+        eprintln!("application error: {e}");
         process::exit(1);
     };
 }
