@@ -27,8 +27,14 @@ fn main() {
 fn run(config: Config) -> Result<(), Box<dyn Error>> {
     let contents = fs::read_to_string(&config.file_path)?;
 
-    for line in minigrep::search(&config.query, &contents) {
-        println!("{}", line);
+    if minigrep::search(&config.query, &contents).is_empty() {
+        println!("no matches found");
+        
+    } else {
+
+        for line in minigrep::search(&config.query, &contents) {
+            println!("{}", line);
+        }
     }
 
     Ok(())

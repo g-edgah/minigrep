@@ -4,13 +4,12 @@ pub fn search<'a>(query: &str, contents: &'a str) -> Vec<String> {
 
     for line in contents.lines() {
         if line.contains(query) {
-            poem_lines.push(format!("line {}: {}", count, line))
+            poem_lines.push(format!("line {}: {}", count, line.trim()))
         }
         count +=1;
     };
 
     poem_lines
-    
 }
 
 #[cfg(test)]
@@ -19,11 +18,12 @@ mod tests {
 
     #[test]
     fn one_result() {
-        let query = "duct";
+        let query = "nobody";
         let contents = "\
-            Rust:
-            safe, fast, productive.
-            Pick three.";
-        assert_eq!(vec!["safe, fast, productive."], search(query, contents))
+            I'm nobody! Who are you?
+            Are you nobody, too?
+            just boom";
+
+        assert_eq!(vec!["line 1: I'm nobody! Who are you?", "line 2: Are you nobody, too?"], search(query, contents))
     }
 }
