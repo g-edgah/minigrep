@@ -5,13 +5,11 @@ use clap::Parser;
 use minigrep;
 
 fn main() {
-    let args: Vec<String> = env::args().collect();
-    //dbg!(args);
-
-    let config = Config::try_parse().unwrap_or_else(|error| {
-        println!("error:  {}", error);
-        process::exit(1);
-    });
+    let config = Config::parse(); //::try_parse().unwrap_or_else(|error| {
+       //error.exit()
+        // println!("error:  {}", error);
+        // process::exit(1);
+    //});
 
     //dbg!("running {}", config);
     println!("searching for {}", config.query);
@@ -44,7 +42,7 @@ fn run<'a>(config: Config) -> Result<(), Box<dyn Error>> {
 }
 
 #[derive(Debug, Parser)]
-#[command(version, about = "search for a sting in a file. a minigrep")]
+#[command(version = "0.1.2", about = "search for a sting in a file. a minigrep")]
 pub struct Config {
     #[arg(skip = env!("CARGO_PKG_NAME").to_string())]
     pub bin_name: String,
@@ -56,7 +54,13 @@ pub struct Config {
     pub file_path: String,
 
     #[arg(short, long)]
-    pub ignore_case: bool
+    pub ignore_case: bool //automatically marked optional by clap cause its a bool type. another type that is automatically marked optional is Option<String>. clap also automatically converts it fromsnake_case to kebab-case allowing --ignore-case flag
+
+    //example use case
+    // cargo run -- -q body -f poem.txt -i
+    // or
+    // cargo run -- --query body --file poem.txt --ignore-case
+    // and any mix and match variations 
 }
 
 
