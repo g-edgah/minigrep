@@ -28,7 +28,7 @@ fn run(config: Config) -> Result<(), Box<dyn Error>> {
     let contents = fs::read_to_string(&config.file_path)?;
 
     for line in minigrep::search(&config.query, &contents) {
-        println!("{line}\n")
+        println!("{}", line);
     }
 
     Ok(())
@@ -53,6 +53,8 @@ impl Config {
 
         Ok(Config {
             bin_name: bin_name.to_string(),
+           
+            
             query: query.to_string(),
             file_path: file_path.to_string(),
         })
