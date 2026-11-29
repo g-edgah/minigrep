@@ -3,7 +3,8 @@ use std::error::Error;
 use std::fs;
 use std::process;
 
-use minigrep::search;
+//lib
+use minigrep;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
@@ -26,13 +27,13 @@ fn main() {
 
 fn run(config: Config) -> Result<(), Box<dyn Error>> {
     let contents = fs::read_to_string(&config.file_path)?;
+    let returned_vec = minigrep::search_case_insensitive(&config.query, &contents);
 
-    if minigrep::search(&config.query, &contents).is_empty() {
+    if returned_vec.is_empty() {
         println!("no matches found");
-        
-    } else {
 
-        for line in minigrep::search(&config.query, &contents) {
+    } else {
+        for line in returned_vec {
             println!("{}", line);
         }
     }
