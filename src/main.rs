@@ -31,7 +31,6 @@ fn run(config: Config) -> Result<(), Box<dyn Error>> {
 
     if returned_vec.is_empty() {
         println!("no matches found");
-
     } else {
         for line in returned_vec {
             println!("{}", line);
@@ -60,8 +59,7 @@ impl Config {
 
         Ok(Config {
             bin_name: bin_name.to_string(),
-           
-            
+
             query: query.to_string(),
             file_path: file_path.to_string(),
         })

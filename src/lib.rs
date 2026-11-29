@@ -1,3 +1,25 @@
+use icu_casemap::CaseMapper; // for better handling of edge cases like turkik letters
+
+pub fn search_case_insensitive<'a>(query: &str, contents: &'a str) -> Vec<String> {
+    let cm = CaseMapper::new();
+
+    let mut count = 1;
+    let mut poem_lines = vec![];
+    let query = cm.fold_string(query);
+    let boom = &*query;
+
+    for line in contents.lines() {
+        let lowercase_line = cm.fold_string(line);
+
+        if lowercase_line.contains(&*query) {
+            poem_lines.push(format!("line {}: {}", count, line.trim()))
+        }
+        count += 1;
+    }
+
+    poem_lines
+}
+
 pub fn search_case_sensitive<'a>(query: &str, contents: &'a str) -> Vec<String> {
     let mut count = 1;
     let mut poem_lines = vec![];
@@ -6,23 +28,8 @@ pub fn search_case_sensitive<'a>(query: &str, contents: &'a str) -> Vec<String> 
         if line.contains(query) {
             poem_lines.push(format!("line {}: {}", count, line.trim()))
         }
-        count +=1;
-    };
-
-    poem_lines
-}
-
-pub fn search_case_insensitive<'a>(query: &str, contents: &'a str) -> Vec<String> {
-    let mut count = 1;
-    let mut poem_lines = vec![];
-    let query = query.to_lowercase();
-
-    for line in contents.lines() {
-        if line.to_lowercase().contains(&query) {
-            poem_lines.push(format!("line {}: {}", count, line.trim()))
-        }
-        count +=1;
-    };
+        count += 1;
+    }
 
     poem_lines
 }
@@ -30,8 +37,6 @@ pub fn search_case_insensitive<'a>(query: &str, contents: &'a str) -> Vec<String
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    
 
     #[test]
     fn case_sensitive() {
@@ -41,18 +46,31 @@ mod tests {
             Are you nobody, too?
             just boom";
 
-        assert_eq!(vec!["line 1: I'm nobody! Who are you?", "line 2: Are you nobody, too?"], search_case_sensitive(query, contents))
+        assert_eq!(
+            vec![
+                "line 1: I'm nobody! Who are you?",
+                "line 2: Are you nobody, too?"
+            ],
+            search_case_sensitive(query, contents)
+        )
     }
 
     #[test]
     fn case_insensitive() {
         let query = "noBody";
         let contents = "\
-            I'm nobody! Who are you?
+            I'm noboDy! Who are you?
             Are you nobody, too?
+            Nice to meet another Nobody
             just boom";
 
-        assert_eq!(vec!["line 1: I'm nobody! Who are you?", "line 2: Are you nobody, too?"], search_case_insensitive(query, contents))
+        assert_eq!(
+            vec![
+                "line 1: I'm nobody! Who are you?",
+                "line 2: Are you nobody, too?"
+            ],
+            search_case_insensitive(query, contents)
+        )
     }
 
     // #[test]
@@ -65,5 +83,4 @@ mod tests {
 
     //     assert_eq!(vec!["line 1: I'm nobody! Who are you?", "line 2: Are you nobody, too?"], search(query, contents))
     // }
-
 }
